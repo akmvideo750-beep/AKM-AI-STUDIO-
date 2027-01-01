@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
@@ -116,224 +116,7 @@ select, textarea {
     font-size: 15px;
     margin-top: 12px;
 }
-
-textarea {
-    height: 120px;
-    resize: vertical;
-}
-
-button {
-    background: #087cff;
-    color: white;
-    border: none;
-    padding: 13px;
-    border-radius: 9px;
-    width: 100%;
-    font-size: 15px;
-    margin-top: 12px;
-    cursor: pointer;
-}
-
-.upload {
-    margin-top: 15px;
-    width: 100%;
-}
-
-.output {
-    background: #080d18;
-    border: 1px solid #315078;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 18px;
-    min-height: 80px;
-    white-space: pre-wrap;
-    line-height: 1.6;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #788ba8;
-    font-size: 12px;
-}
-
-@media(max-width:400px) {
-    .grid {
-        grid-template-columns: repeat(2,1fr);
     }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <div class="logo">AKM <span>AI STUDIO</span></div>
-    <p>Your Imagination, Our AI 🚀</p>
-</header>
-
-<div class="container">
-
-    <div class="welcome">
-        <h2>Welcome to AKM AI Studio 👋</h2>
-        <p>
-        आपका अपना AI Creation Platform।
-        यहां अपनी कल्पना को नई दुनिया दें।
-        </p>
-    </div>
-
-    <h3>✨ AI Creation Tools</h3>
-
-    <div class="grid">
-
-        <div class="card" onclick="selectTool('AI Video Generator')">
-            <div class="icon">🎬</div>
-            <h4>AI Video</h4>
-            <p>Text to Video</p>
-        </div>
-
-        <div class="card" onclick="selectTool('AI Image Generator')">
-            <div class="icon">🖼️</div>
-            <h4>AI Image</h4>
-            <p>Text to Image</p>
-        </div>
-
-        <div class="card" onclick="selectTool('AI Voice Generator')">
-            <div class="icon">🎙️</div>
-            <h4>AI Voice</h4>
-            <p>Text to Voice</p>
-        </div>
-
-        <div class="card" onclick="selectTool('AI Music Generator')">
-            <div class="icon">🎵</div>
-            <h4>AI Music</h4>
-            <p>Create Music</p>
-        </div>
-
-        <div class="card" onclick="selectTool('AI Story Generator')">
-            <div class="icon">✍️</div>
-            <h4>AI Story</h4>
-            <p>Story & Dialogues</p>
-        </div>
-
-        <div class="card" onclick="selectTool('AI Character Generator')">
-            <div class="icon">🎭</div>
-            <h4>AI Character</h4>
-            <p>Create Characters</p>
-        </div>
-
-        <div class="card" onclick="selectTool('AI Lip Sync')">
-            <div class="icon">👄</div>
-            <h4>AI Lip Sync</h4>
-            <p>Talking Characters</p>
-        </div>
-
-        <div class="card" onclick="selectTool('Photo to Video')">
-            <div class="icon">🎞️</div>
-            <h4>Photo to Video</h4>
-            <p>Animate Photos</p>
-        </div>
-
-    </div>
-
-    <div class="editor">
-
-        <h3 id="toolTitle">✍️ AI Prompt Studio</h3>
-
-        <select id="language">
-            <option value="Hindi">Hindi</option>
-            <option value="English">English</option>
-        </select>
-
-        <select id="category">
-            <option value="Comedy">Comedy</option>
-            <option value="Horror">Horror</option>
-            <option value="Emotional">Emotional</option>
-            <option value="Action">Action</option>
-            <option value="Drama">Drama</option>
-        </select>
-
-        <textarea id="prompt"
-        placeholder="यहां अपना Prompt लिखें..."></textarea>
-
-        <input type="file" class="upload" id="upload">
-
-        <button onclick="generate()">
-            ✨ Generate
-        </button>
-
-        <div class="output" id="result">
-            आपका AI Result यहां दिखाई देगा।
-        </div>
-
-        <button onclick="copyResult()">
-            📋 Copy Result
-        </button>
-
-        <button onclick="downloadResult()">
-            ⬇ Download Result
-        </button>
-
-        <p id="status" style="margin-top:15px;color:#5baaff;">
-        AI Tool चुनकर शुरुआत करें।
-        </p>
-
-    </div>
-
-</div>
-
-<footer>
-    © 2027 AKM AI STUDIO | All Rights Reserved
-</footer>
-
-<script>
-
-let selectedTool = "AI Prompt Studio";
-
-function selectTool(name) {
-
-    selectedTool = name;
-
-    document.getElementById("toolTitle").innerText =
-    "✨ " + name;
-
-    document.getElementById("status").innerText =
-    name + " चुना गया है। अपना Prompt लिखें।";
-
-}
-
-function generate() {
-
-    let prompt = document.getElementById("prompt").value;
-    let language = document.getElementById("language").value;
-    let category = document.getElementById("category").value;
-
-    if(prompt.trim() === "") {
-        alert("पहले अपना Prompt लिखें!");
-        return;
-    }
-
-    document.getElementById("result").innerText =
-    "आपका Prompt:\n" + prompt +
-    "\n\nSelected Tool: " + selectedTool +
-    "\nLanguage: " + language +
-    "\nCategory: " + category +
-    "\n\nयह अभी Preview है। असली AI API कनेक्ट होने के बाद AI Result यहां आएगा।";
-
-    document.getElementById("status").innerText =
-    "Prompt तैयार है। AI API अभी कनेक्ट नहीं है।";
-
-}
-
-function copyResult() {
-
-    let text = document.getElementById("result").innerText;
-
-    navigator.clipboard.writeText(text)
-    .then(() => alert("Copied Successfully!"))
-    .catch(() => alert("Copy नहीं हो पाया।"));
-
-}
 
 function downloadResult() {
 
@@ -356,5 +139,75 @@ function downloadResult() {
 </script>
 
 </body>
-</html>
+</html>{
+  "name": "AKM AI STUDIO",
+  "short_name": "AKM AI",
+  "description": "All-in-One AI Studio",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050816",
+  "theme_color": "#0066ff"
+}const CACHE_NAME = "akm-ai-studio-v1";
+
+const FILES_TO_CACHE = [
+  "/",
+  "/index.html",
+  "/manifest.json"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => {
+      return cache.addAll(FILES_TO_CACHE);
+    })
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", event => {
+  if (event.request.method !== "GET") return;
+
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      return cached || fetch(event.request);
+    })
+  );
+});<link rel="manifest" href="/manifest.json">
+
+<meta name="theme-color" content="#0066ff">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes"><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .then(() => console.log("AKM AI STUDIO App Ready"))
+      .catch(error => console.log("Error:", error));
+  });
+}
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .then(() => console.log("AKM AI STUDIO Ready"))
+      .catch(error => console.log("Error:", error));
+  });
+}
+</script>
 
