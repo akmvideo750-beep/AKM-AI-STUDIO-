@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKM AI STUDIO</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #101a2c;
+    padding: 20px;
+    border-bottom: 1px solid #087cff;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #168cff;
+}
+
+.logo span {
+    color: white;
+}
+
+header p {
+    color: #9baac0;
+    margin-top: 7px;
+}
+
+.container {
+    padding: 18px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.welcome {
+    background: linear-gradient(135deg,#073c80,#101a35);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #c5d9ff;
+    line-height: 1.5;
+}
+
+h3 {
+    margin-bottom: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.card {
+    background: #111c30;
+    border: 1px solid #233d61;
+    padding: 18px 12px;
+    border-radius: 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card:active {
+    background: #174477;
+}
+
+.icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.card h4 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.card p {
+    font-size: 11px;
+    color: #9baac0;
+}
+
+.editor {
+    background: #111c30;
+    padding: 18px;
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+textarea {
+    width: 100%;
+    height: 110px;
+    background: #080d18;
+    border: 1px solid #315078;
+    border-radius: 10px;
+    padding: 12px;
+    color: white;
+    resize: vertical;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+button {
+    background: #087cff;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    width: 100%;
+    font-size: 15px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.upload {
+    margin-top: 15px;
+    color: #b9c9df;
+    width: 100%;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #788ba8;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AKM <span>AI STUDIO</span></div>
+    <p>Your Imagination, Our AI 🚀</p>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome to AKM AI Studio 👋</h2>
+        <p>
+        आपका अपना AI Creation Platform।
+        यहां अपनी कल्पना को नई दुनिया दें।
+        </p>
+    </div>
+
+    <h3>✨ AI Creation Tools</h3>
+
+    <div class="grid">
+
+        <div class="card" onclick="selectTool('AI Video Generator')">
+            <div class="icon">🎬</div>
+            <h4>AI Video</h4>
+            <p>Text to Video</p>
+        </div>
+
+        <div class="card" onclick="selectTool('AI Image Generator')">
+            <div class="icon">🖼️</div>
+            <h4>AI Image</h4>
+            <p>Text to Image</p>
+        </div>
+
+        <div class="card" onclick="selectTool('AI Voice Generator')">
+            <div class="icon">🎙️</div>
+            <h4>AI Voice</h4>
+            <p>Text to Voice</p>
+        </div>
+
+        <div class="card" onclick="selectTool('AI Music Generator')">
+            <div class="icon">🎵</div>
+            <h4>AI Music</h4>
+            <p>Create Music</p>
+        </div>
+
+        <div class="card" onclick="selectTool('AI Story Generator')">
+            <div class="icon">✍️</div>
+            <h4>AI Story</h4>
+            <p>Story & Dialogues</p>
+        </div>
+
+        <div class="card" onclick="selectTool('AI Character Generator')">
+            <div class="icon">🎭</div>
+            <h4>AI Character</h4>
+            <p>Create Characters</p>
+        </div>
+
+        <div class="card" onclick="selectTool('AI Lip Sync')">
+            <div class="icon">👄</div>
+            <h4>AI Lip Sync</h4>
+            <p>Talking Characters</p>
+        </div>
+
+        <div class="card" onclick="selectTool('Photo to Video')">
+            <div class="icon">🎞️</div>
+            <h4>Photo to Video</h4>
+            <p>Animate Photos</p>
+        </div>
+
+    </div>
+
+    <div class="editor">
+        <h3 id="toolTitle">✍️ AI Prompt Studio</h3>
+
+        <textarea id="prompt"
+        placeholder="यहां अपना Prompt लिखें..."></textarea>
+
+        <input type="file" class="upload" id="upload">
+
+        <button onclick="generate()">
+            ✨ Generate
+        </button>
+
+        <p id="status" style="margin-top:15px;color:#5baaff;">
+        AI Tool चुनकर शुरुआत करें।
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    © 2027 AKM AI STUDIO | All Rights Reserved
+</footer>
+
+<script>
+
+let selectedTool = "AI Prompt Studio";
+
+function selectTool(name) {
+    selectedTool = name;
+    document.getElementById("toolTitle").innerText = "✨ " + name;
+    document.getElementById("status").innerText =
+    name + " चुना गया है। अपना Prompt लिखें।";
+}
+
+function generate() {
+    let prompt = document.getElementById("prompt").value;
+
+    if(prompt.trim() === "") {
+        alert("पहले अपना Prompt लिखें!");
+        return;
+    }
+
+    document.getElementById("status").innerText =
+    "आपका Prompt तैयार है। AI API कनेक्ट करने के बाद Generation शुरू होगा।";
+}
+
+</script>
+
+</body>
+</html>
