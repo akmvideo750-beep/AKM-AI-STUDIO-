@@ -1,0 +1,19 @@
+{
+  "name": "AKM AI STUDIO",
+  "short_name": "AKM AI",
+  "description": "All-in-One AI Studio",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050816",
+  "theme_color": "#0066ff",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
